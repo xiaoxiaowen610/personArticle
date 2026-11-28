@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="陈屿的个人简历与项目作品">
+  <title>陈屿｜AI 产品设计师</title>
+  <style>
+    :root {
+      --paper: #f7f3ea;
+      --ink: #111111;
+      --muted: #585858;
+      --blue: #2457f5;
+      --coral: #ff5c4d;
+      --acid: #d8ff3e;
+      --yellow: #ffcc33;
+      --white: #ffffff;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+    .shell { width: min(calc(100% - 40px), 1280px); margin-inline: auto; }
+    .skip-link {
+      position: fixed;
+      top: -60px;
+      left: 16px;
+      z-index: 100;
+      padding: 10px 14px;
+      color: var(--white);
+      background: var(--ink);
+    }
+    .skip-link:focus { top: 16px; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      color: var(--white);
+      background: var(--ink);
+      border-bottom: 2px solid var(--ink);
+    }
+    .nav {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; }
+    .brand-mark { padding: 4px 9px; color: var(--ink); background: var(--acid); transform: rotate(-2deg); }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: 700; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--acid); }
+    section { padding-block: 112px; scroll-margin-top: 66px; }
+    .eyebrow { margin-bottom: 18px; font-size: 13px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }
+    .hero { position: relative; min-height: calc(100vh - 66px); display: grid; align-items: center; }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -70px;
+      top: 70px;
+      width: 190px;
+      height: 190px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      z-index: -1;
+    }
+    .hero-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; align-items: center; }
+    .hero-copy { grid-column: 1 / span 8; }
+    .hero-copy .eyebrow { color: var(--blue); }
+    h1 {
+      max-width: 920px;
+      margin-bottom: 28px;
+      font-family: Arial Black, "PingFang SC", sans-serif;
+      font-size: clamp(66px, 8vw, 108px);
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+    }
+    .highlight { position: relative; display: inline-block; z-index: 0; }
+    .highlight::before { content: ""; position: absolute; left: -4px; right: -6px; bottom: 3px; height: 28%; background: var(--acid); z-index: -1; transform: rotate(-1deg); }
+    .hero-lead { max-width: 700px; margin-bottom: 28px; color: #303030; font-size: 19px; }
+    .identity { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 26px; font-weight: 700; }
+    .name-stamp { padding: 7px 12px; color: var(--white); background: var(--blue); border: 2px solid var(--ink); transform: rotate(-1.5deg); }
+    .status { display: inline-flex; align-items: center; gap: 8px; }
+    .status::before { content: ""; width: 10px; height: 10px; background: var(--coral); border: 2px solid var(--ink); border-radius: 50%; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      color: var(--white);
+      background: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+    }
+    .button.secondary { color: var(--ink); background: var(--white); }
+    .button:active { transform: scale(0.96); }
+    .hero-stats { grid-column: 9 / -1; display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--ink); }
+    .stat { min-height: 170px; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+    .stat:nth-child(2n) { border-right: 0; }
+    .stat:nth-child(n+3) { border-bottom: 0; }
+    .stat:nth-child(1) { color: var(--white); background: var(--blue); }
+    .stat:nth-child(2) { background: var(--acid); }
+    .stat:nth-child(3) { background: var(--yellow); }
+    .stat:nth-child(4) { color: var(--white); background: var(--coral); }
+    .stat strong { font-family: Arial Black, sans-serif; font-size: clamp(36px, 4vw, 56px); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .stat span { font-size: 13px; font-weight: 800; }
+    .ticker { color: var(--white); background: var(--blue); border-block: 2px solid var(--ink); overflow: hidden; }
+    .ticker-inner { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 28px; white-space: nowrap; font-family: Arial Black, "PingFang SC", sans-serif; font-size: 16px; letter-spacing: 0.04em; }
+    .ticker b { color: var(--acid); }
+    .section-head { display: grid; grid-template-columns: 4fr 8fr; gap: 20px; margin-bottom: 54px; }
+    h2 { font-family: Arial Black, "PingFang SC", sans-serif; font-size: clamp(42px, 5.5vw, 74px); line-height: 0.98; letter-spacing: -0.04em; }
+    .section-intro { max-width: 640px; align-self: end; margin-bottom: 8px; color: var(--muted); font-size: 18px; }
+    .experience { background: var(--white); border-block: 2px solid var(--ink); }
+    .experience .eyebrow { color: var(--coral); }
+    .timeline { border-top: 3px solid var(--ink); }
+    .job { display: grid; grid-template-columns: 2.3fr 3.2fr 6.5fr; gap: 24px; padding-block: 38px; border-bottom: 2px solid var(--ink); }
+    .job-year { font-family: Arial Black, sans-serif; font-size: clamp(30px, 4vw, 54px); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .job-company { color: var(--blue); font-weight: 900; }
+    .job h3 { margin-bottom: 8px; font-size: 25px; line-height: 1.2; }
+    .job-copy p { color: var(--muted); }
+    .job-copy ul { margin: 18px 0 0; padding: 0; list-style: none; }
+    .job-copy li { position: relative; padding: 8px 0 8px 24px; border-top: 1px solid #d8d8d8; }
+    .job-copy li::before { content: ""; position: absolute; left: 0; top: 15px; width: 10px; height: 10px; background: var(--yellow); border: 1px solid var(--ink); }
+    .projects { padding-bottom: 128px; }
+    .projects .eyebrow { color: var(--blue); }
+    .project-stack { display: grid; gap: 28px; }
+    .project {
+      position: relative;
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+      padding: 46px;
+      border: 2px solid var(--ink);
+      overflow: hidden;
+      transition: transform 300ms var(--ease), box-shadow 300ms var(--ease);
+    }
+    .project-blue { color: var(--white); background: var(--blue); border-radius: 16px; }
+    .project-coral { color: var(--white); background: var(--coral); border-radius: 0; margin-left: 8%; }
+    .project-acid { color: var(--ink); background: var(--acid); border-radius: 8px; margin-right: 8%; }
+    .project-main { grid-column: 1 / span 7; display: flex; flex-direction: column; }
+    .project-side { grid-column: 9 / -1; display: flex; flex-direction: column; justify-content: flex-end; }
+    .project-coral .project-main { grid-column: 5 / -1; order: 2; }
+    .project-coral .project-side { grid-column: 1 / span 3; order: 1; }
+    .project-number { margin-bottom: auto; font-family: Arial Black, sans-serif; font-size: 14px; letter-spacing: 0.12em; }
+    .project h3 { max-width: 760px; margin: 38px 0 20px; font-family: Arial Black, "PingFang SC", sans-serif; font-size: clamp(40px, 5vw, 72px); line-height: 1; letter-spacing: -0.04em; }
+    .project-description { max-width: 720px; font-size: 17px; }
+    .project-metric { margin-bottom: 20px; font-family: Arial Black, "PingFang SC", sans-serif; font-size: clamp(34px, 4vw, 58px); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .project-side p { margin-bottom: 18px; }
+    .tools { padding-top: 16px; border-top: 2px solid currentColor; font-size: 13px; font-weight: 900; letter-spacing: 0.05em; }
+    .shape { position: absolute; pointer-events: none; }
+    .project-blue .shape { width: 150px; height: 150px; right: 31%; top: 42px; background: var(--acid); border: 2px solid var(--ink); border-radius: 50%; }
+    .project-coral .shape { width: 120px; height: 120px; left: 30px; top: 34px; background: var(--yellow); border: 2px solid var(--ink); transform: rotate(12deg); }
+    .project-acid .shape { width: 170px; height: 34px; right: 34px; top: 40px; background: var(--blue); border: 2px solid var(--ink); transform: rotate(-4deg); }
+    .skills { color: var(--white); background: var(--ink); }
+    .skills .eyebrow { color: var(--acid); }
+    .skills .section-intro { color: #d7d7d7; }
+    .skill-list { border-top: 2px solid var(--white); }
+    .skill-row { display: grid; grid-template-columns: 1fr 4fr 7fr; gap: 20px; align-items: center; padding-block: 26px; border-bottom: 1px solid #555; }
+    .skill-index { color: var(--acid); font-family: Arial Black, sans-serif; font-size: 15px; }
+    .skill-row h3 { margin: 0; font-size: 24px; }
+    .skill-row p { margin: 0; color: #c8c8c8; }
+    .contact { padding-block: 120px; background: var(--yellow); border-top: 2px solid var(--ink); }
+    .contact-grid { display: grid; grid-template-columns: 8fr 4fr; gap: 40px; align-items: end; }
+    .contact h2 { max-width: 900px; margin-bottom: 0; }
+    .contact-links { display: grid; gap: 12px; }
+    .contact-links a, .contact-links span { min-height: 44px; display: flex; align-items: center; padding-bottom: 8px; border-bottom: 2px solid var(--ink); text-decoration: none; font-weight: 800; }
+    footer { padding: 22px; color: var(--white); background: var(--blue); text-align: center; font-size: 12px; }
+    :focus-visible { outline: 4px solid var(--coral); outline-offset: 4px; }
+    .reveal { opacity: 0; transform: translateY(16px); }
+    .reveal.visible { opacity: 1; transform: translateY(0); transition: opacity 360ms ease-out, transform 360ms var(--ease); }
+    @media (hover: hover) {
+      .button:hover { transform: translateY(-3px); box-shadow: 5px 5px 0 var(--coral); }
+      .project:hover { transform: translateY(-4px) rotate(0.35deg); box-shadow: 8px 8px 0 var(--ink); }
+      .project-coral:hover { transform: translateY(-4px) rotate(-0.35deg); }
+    }
+    @media (max-width: 900px) {
+      section { padding-block: 84px; }
+      .hero-copy, .hero-stats { grid-column: 1 / -1; }
+      .hero-stats { margin-top: 28px; }
+      .ticker-inner { justify-content: flex-start; overflow: hidden; }
+      .section-head { grid-template-columns: 1fr; }
+      .job { grid-template-columns: 1fr 2fr; }
+      .job-copy { grid-column: 1 / -1; }
+      .project, .project-coral { margin-inline: 0; }
+      .project-main, .project-side, .project-coral .project-main, .project-coral .project-side { grid-column: 1 / -1; order: initial; }
+      .project-side { margin-top: 36px; }
+      .shape { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .shell { width: min(calc(100% - 28px), 1280px); }
+      .nav-links a:nth-child(-n+2) { display: none; }
+      section { padding-block: 68px; }
+      .hero { min-height: auto; padding-block: 68px; }
+      .hero::after { display: none; }
+      h1 { font-size: clamp(46px, 15vw, 58px); }
+      .hero-lead { font-size: 17px; }
+      .actions { display: grid; grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .stat { min-height: 140px; padding: 18px; }
+      .stat strong { font-size: 38px; }
+      .ticker-inner span:nth-child(n+4) { display: none; }
+      .job { grid-template-columns: 1fr; }
+      .job-copy { grid-column: auto; }
+      .project { min-height: auto; padding: 28px 22px; border-radius: 8px; }
+      .project h3 { font-size: 42px; }
+      .project-metric { font-size: 36px; }
+      .skill-row { grid-template-columns: 1fr 4fr; }
+      .skill-row p { grid-column: 1 / -1; }
+      .contact { padding-block: 76px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="主要导航">
+      <a class="brand" href="#top"><span class="brand-mark">CY</span><span>陈屿</span></a>
+      <div class="nav-links"><a href="#experience">经历</a><a href="#projects">项目</a><a href="#skills">技能</a><a href="#contact">联系</a></div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero shell" id="top">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">AI PRODUCT DESIGNER · SHANGHAI</p>
+          <h1>把复杂技术，变成<span class="highlight">好用产品</span>。</h1>
+          <div class="identity"><span class="name-stamp">陈屿</span><span>AI 产品设计师 / 独立开发者</span></div>
+          <p class="hero-lead">专注于 AI 产品体验与复杂工具设计，用清晰的产品逻辑和设计系统，将新技术转化为简单、实用的数字产品。</p>
+          <p class="status">开放远程合作与产品设计机会</p>
+          <div class="actions"><a class="button" href="#projects">查看项目</a><a class="button secondary" href="#contact">联系我</a></div>
+        </div>
+        <aside class="hero-stats reveal" aria-label="核心数据">
+          <div class="stat"><strong>5 年</strong><span>产品设计经验</span></div>
+          <div class="stat"><strong>18 个</strong><span>主导产品项目</span></div>
+          <div class="stat"><strong>28%</strong><span>转化率最高提升</span></div>
+          <div class="stat"><strong>35%</strong><span>交付效率提升</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="专业领域"><div class="ticker-inner shell"><span>PRODUCT STRATEGY</span><b>✦</b><span>AI EXPERIENCE</span><b>✦</b><span>DESIGN SYSTEM</span><b>✦</b><span>PROTOTYPING</span></div></div>
+
+    <section class="experience" id="experience" aria-labelledby="experience-title">
+      <div class="shell">
+        <div class="section-head reveal"><div><p class="eyebrow">01 · EXPERIENCE</p><h2 id="experience-title">经历不是列表，<br>是结果的轨迹。</h2></div><p class="section-intro">连接产品策略、体验设计和研发落地，在复杂业务中持续建立清晰、稳定的产品体验。</p></div>
+        <div class="timeline">
+          <article class="job reveal"><div class="job-year">23<br>NOW</div><div><p class="job-company">星云科技</p><h3>高级产品设计师</h3><p>2023.04 至今</p></div><div class="job-copy"><p>负责企业级 AI 产品的体验设计和产品策略，主导用户研究、产品原型和设计系统建设，与产品、研发和算法团队协作推进项目落地。</p><ul><li>主导完成 6 个 AI 产品项目</li><li>建立包含 68 个组件的设计系统</li><li>交付效率提升 35%，核心任务完成率提升 28%</li></ul></div></article>
+          <article class="job reveal"><div class="job-year">20<br>23</div><div><p class="job-company">远航数字</p><h3>产品设计师</h3><p>2020.07 至 2023.03</p></div><div class="job-copy"><p>负责 SaaS 产品的用户体验和界面设计，参与需求分析、用户访谈和可用性测试，持续优化注册、引导和数据分析流程。</p><ul><li>完成 3 款 SaaS 产品体验升级</li><li>新用户激活率提升 22%</li><li>相关客户咨询量降低 30%</li></ul></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects shell" id="projects" aria-labelledby="projects-title">
+      <div class="section-head reveal"><div><p class="eyebrow">02 · SELECTED WORK</p><h2 id="projects-title">三个项目，<br>三种解法。</h2></div><p class="section-intro">从自动化工作流、智能数据分析到企业设计系统，每个项目都围绕真实问题、个人职责、解决方案和最终结果展开。</p></div>
+      <div class="project-stack">
+        <article class="project project-blue reveal"><span class="shape" aria-hidden="true"></span><div class="project-main"><p class="project-number">PROJECT 01 / AUTOMATION</p><h3>FlowPilot AI<br>工作流助手</h3><p class="project-description">企业用户需要在多个工具间重复处理任务。我负责产品策略、用户流程、交互设计和可用性测试，设计可视化工作流编辑器，让用户通过拖拽模块创建自动化任务。</p></div><div class="project-side"><p class="project-metric">42%<br>更快配置</p><p>内测用户达到 1,200 人，核心任务完成率提升 28%。</p><p class="tools">FIGMA · FIGJAM · NOTION · MAZE</p></div></article>
+        <article class="project project-coral reveal"><span class="shape" aria-hidden="true"></span><div class="project-main"><p class="project-number">PROJECT 02 / DATA</p><h3>InsightBoard<br>智能数据平台</h3><p class="project-description">业务团队依赖数据人员制作报表。我负责信息架构、数据可视化和自然语言查询体验，通过 AI 对话生成图表和分析结论，并提供可编辑的数据看板。</p></div><div class="project-side"><p class="project-metric">2 天<br>→ 30 分钟</p><p>产品月活跃用户提升 34%，客户续费率提升 15%。</p><p class="tools">FIGMA · PROTOPIE · DOVETAIL</p></div></article>
+        <article class="project project-acid reveal"><span class="shape" aria-hidden="true"></span><div class="project-main"><p class="project-number">PROJECT 03 / SYSTEM</p><h3>DesignKit<br>企业设计系统</h3><p class="project-description">多个团队使用不同规范，造成体验不统一和开发成本上升。我负责组件规范、设计令牌、文档体系和落地流程，建立覆盖设计与开发的统一组件库。</p></div><div class="project-side"><p class="project-metric">68 个<br>核心组件</p><p>覆盖 4 条产品线，沟通时间减少 35%，一致性问题减少 60%。</p><p class="tools">FIGMA · STORYBOOK · ZEROHEIGHT</p></div></article>
+      </div>
+    </section>
+
+    <section class="skills" id="skills" aria-labelledby="skills-title">
+      <div class="shell">
+        <div class="section-head reveal"><div><p class="eyebrow">03 · TOOLKIT</p><h2 id="skills-title">从发现问题，<br>到推动落地。</h2></div><p class="section-intro">围绕产品发现、体验设计、智能工具原型和跨团队协作建立完整工作流。</p></div>
+        <div class="skill-list"><div class="skill-row reveal"><span class="skill-index">01</span><h3>产品设计</h3><p>用户研究、信息架构、交互设计、可用性测试、设计系统</p></div><div class="skill-row reveal"><span class="skill-index">02</span><h3>AI 产品</h3><p>AI 工作流、对话式产品、提示词设计、智能工具原型</p></div><div class="skill-row reveal"><span class="skill-index">03</span><h3>设计工具</h3><p>Figma、FigJam、ProtoPie、Adobe Illustrator</p></div><div class="skill-row reveal"><span class="skill-index">04</span><h3>协作工具</h3><p>Notion、Jira、Dovetail、Maze</p></div></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-grid shell reveal"><div><p class="eyebrow">04 · CONTACT</p><h2 id="contact-title">有值得解决的问题？<br>一起聊聊。</h2></div><div class="contact-links"><a href="mailto:chenyu@example.com">chenyu@example.com</a><a href="https://example.com/chenyu">example.com/chenyu</a><span>@chenyu_demo</span></div></div>
+    </section>
+  </main>
+
+  <footer>本页面人物、公司、项目及数据均为虚构内容，仅用于设计效果演示。</footer>
+  <script>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const items = document.querySelectorAll('.reveal');
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      items.forEach((item) => item.classList.add('visible'));
+    } else {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach((item, index) => {
+        item.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
+        observer.observe(item);
+      });
+    }
+  </script>
+</body>
+</html>
